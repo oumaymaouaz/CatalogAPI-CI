@@ -1,0 +1,6 @@
+@CatalogAPI_Oumayma_HostAddress = http://localhost:5130
+
+GET {{CatalogAPI_Oumayma_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

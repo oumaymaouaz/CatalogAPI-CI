@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="AppTests/AppTests.csproj" />
+  <Project Path="CatalogAPI-Oumayma/CatalogAPI-Oumayma.csproj" />
+  <Project Path="IntegrationTests/IntegrationTests.csproj" Id="ddc5f707-dc26-45ee-809a-34b7d8f4835c" />
+</Solution>
