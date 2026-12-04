@@ -31,9 +31,10 @@ jobs:
       - name: Build solution
         run: dotnet build --no-restore --configuration Release
 
-      # 5. Exécution ciblée des tests unitaires uniquement
+           # 5. Exécution ciblée des tests unitaires uniquement
       - name: Run Unit Tests
         run: >
           dotnet test AppTests/AppTests.csproj
           --no-build
           --configuration Release
+          --logger "console;verbosity=detailed"
