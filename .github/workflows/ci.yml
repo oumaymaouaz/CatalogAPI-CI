@@ -35,10 +35,18 @@ jobs:
       # 5. Exécution ciblée des tests unitaires uniquement
       - name: Run Unit Tests
         run: >
-          dotnet test AppTests/AppTests.csproj
-          --no-build
-          --configuration Release
-          --logger "console;verbosity=detailed"
+            dotnet test AppTests/AppTests.csproj
+            --no-build
+            --configuration Release
+            --logger "console;verbosity=detailed"
+            --logger "trx;LogFileName=UnitResults.trx"
+            --results-directory ./TestResults/UnitTests
+      - name: Upload Unit Tests Report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-test-results
+          path: ./TestResults/UnitTests/*.trx
 
   integration-tests:
     name: Integration Tests (SQL Server)
@@ -76,9 +84,17 @@ jobs:
 
       - name: Run Integration Tests
         env:
-          TEST_CONNECTION_STRING: "Server=localhost,1433;Database=CatalogDB_Test;User Id=sa;Password=Password123!;TrustServerCertificate=True;MultipleActiveResultSets=true"
+            TEST_CONNECTION_STRING: "Server=localhost,1433;Database=CatalogDB_Test;User Id=sa;Password=Password123!;TrustServerCertificate=True;MultipleActiveResultSets=true"
         run: >
-          dotnet test IntegrationTests/IntegrationTests.csproj
-          --no-build
-          --configuration Release
-          --logger "console;verbosity=detailed"
+            dotnet test IntegrationTests/IntegrationTests.csproj
+            --no-build
+            --configuration Release
+            --logger "console;verbosity=detailed"
+            --logger "trx;LogFileName=IntegrationResults.trx"
+            --results-directory ./TestResults/IntegrationTests
+      - name: Upload Integration Tests TRX
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integration-test-results
+          path: ./TestResults/IntegrationTests/*.trx
