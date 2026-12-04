@@ -14,11 +14,7 @@
                 throw new ArgumentException("Input must be a non-negative integer.", nameof(n));
             }
             else
-                if (n == 0)
-                {
-                    return n;
-                }
-                else if (n == 1)
+                if (n == 0 || n == 1)
                 {
                     return 1;
                 }
